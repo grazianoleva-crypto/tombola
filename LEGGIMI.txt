@@ -1,0 +1,14 @@
+TOMBOLARIUM - G.LEVA PRODUCTION
+================================
+PROVARLA SU PC (serve Python 3.11 o 3.12):
+  py -3.12 -m pip install kivy
+  py -3.12 main.py
+
+CONVERTIRLA IN APP ANDROID:
+Buildozer funziona su Linux, NON su Windows.
+Opzioni: WSL2 con Ubuntu, una macchina virtuale Linux,
+oppure Google Colab.
+Dentro Linux, nella cartella Tombolarium:
+  pip install buildozer
+  buildozer android debug
+L'APK esce nella cartella bin/
