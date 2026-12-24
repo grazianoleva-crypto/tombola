@@ -1,0 +1,26 @@
+name: Costruisci APK Tombolarium
+
+on:
+  workflow_dispatch:        # pulsante "Run workflow" su GitHub
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Scarica il codice
+        uses: actions/checkout@v4
+
+      - name: Compila con Buildozer
+        uses: ArtemSBulgakov/buildozer-action@v1
+        id: buildozer
+        with:
+          command: buildozer android debug
+          buildozer_version: stable
+
+      - name: Salva l'APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tombolarium-APK
+          path: ${{ steps.buildozer.outputs.filename }}
